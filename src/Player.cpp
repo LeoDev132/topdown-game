@@ -6,7 +6,7 @@
 #include <cmath>
 
 Player::Player(sf::Vector2f position, float maxHealth)
-:Entity(position, maxHealth)
+:Entity(position, maxHealth, true)
 {
 	std::cout << "Player Init" << std::endl;
 	this->sprite.setSize({50.f, 50.f});
@@ -18,7 +18,7 @@ void Player::processInput(std::optional<sf::Event> e)
 {
 	if(e->is<sf::Event::Resized>())
 	{
-		sf::Vector2u size = e->getIf<sf::Event::Resized>()->size;
+		sf::Vector2f size = (sf::Vector2f)e->getIf<sf::Event::Resized>()->size;
 		camera = sf::View(getPosition(), {size.x, size.y});
 	}
 	if(e->is<sf::Event::KeyPressed>())
@@ -67,9 +67,9 @@ void Player::update(PlayerUpdateContext ctx)
 			default:
 				break;
 		}
-	}	
+	}
 	if(movement.length() > 0)
 		movement = movement.normalized();
 	move(movement * ctx.dt * moveSpeed);
-	
+
 }

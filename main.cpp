@@ -5,6 +5,7 @@
 #include <optional>
 #include <vector>
 #include "Player.h"
+#include "WorldManager.h"
 
 int main()
 {
@@ -14,16 +15,20 @@ int main()
 	float dt = 1/60.f;
 	window.setFramerateLimit(60);
 	window.setVerticalSyncEnabled(true);
+	WorldManager wm;
+	wm.generateWorld(0, 10, 32);
+	wm.loadWorldPart(0, 0, 2, 32);
 	while(window.isOpen())
 	{
 		while(std::optional<sf::Event> e = window.pollEvent())
 		{
-			if(e->is<sf::Event::Closed>()) 
+			if(e->is<sf::Event::Closed>())
 				window.close();
 			player.processInput(e);
 		}
 		player.update({dt, sf::Mouse::getPosition(window), &window});
 		window.clear(sf::Color::Black);
+		    wm.draw(&window);
 			player.draw(&window);
 		window.display();
 		dt = deltaClock.restart().asSeconds();

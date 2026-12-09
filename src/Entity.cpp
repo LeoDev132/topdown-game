@@ -1,7 +1,7 @@
 #include "Entity.h"
 #include <iostream>
 
-Entity::Entity(sf::Vector2f position, float maxHealth)
+Entity::Entity(sf::Vector2f position, float maxHealth, bool collision)
 {
 	std::cout << "Entity Init" << std::endl;
 	this->position = position;
@@ -40,4 +40,9 @@ void Entity::draw(sf::RenderTarget* target)
 sf::Vector2f Entity::getPosition()
 {
 	return position;
+}
+
+bool Entity::getHasCollision()
+{
+    return collision;
 }
